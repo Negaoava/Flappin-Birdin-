@@ -11,5 +11,4 @@ public class GivePoints : MonoBehaviour
             GameScore.AddScore();
         }
     }
-
 }

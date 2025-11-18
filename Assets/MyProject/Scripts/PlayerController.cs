@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour
 {
     [Header("Flags")]
     public bool isDead = false;
+    public bool isFlipped = false;
     [SerializeField] private bool canFly;
 
     [Header("Component References")]
@@ -18,14 +19,16 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float moveSpeed = 1f;
 
     [Header("Fly System")]
-    [SerializeField] private float flyForce = 100f;
+    [SerializeField] public float flyForce = 100f;
     [SerializeField] private float maxFallAngle = -90f;
     [SerializeField] private float rotFactor = 3f;
+    private int lastGravityFlipScore = 0;
 
     private void Awake()
     {
         rb2d = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+     
     }
 
     private void Update()
@@ -43,6 +46,23 @@ public class PlayerController : MonoBehaviour
         Move();
         Fly();
         Fall();
+
+        if (!isDead && GameScore.playerScore != lastGravityFlipScore && GameScore.playerScore % 2 == 0 && GameScore.playerScore > 0)
+        {
+            FlipGravity();
+            lastGravityFlipScore = GameScore.playerScore;
+        }
+    }
+
+    private void FlipGravity()
+    {
+        rb2d.gravityScale *= -1f;
+        flyForce *= -1f;
+        Vector3 scale = transform.localScale;
+        scale.y *= -1f;
+        transform.localScale = scale;
+
+        transform.rotation = Quaternion.identity;
     }
 
     private void OnCollisionEnter2D(Collision2D _other)

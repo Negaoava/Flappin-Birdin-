@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class GameScore : MonoBehaviour
 {
-    private static int playerScore = 0;
+    public static int playerScore = 0;
     public TextMeshProUGUI scoreText;
 
     private void Start()
