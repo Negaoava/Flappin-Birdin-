@@ -177,7 +177,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 31570034}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b6d8fb82a05226244a2e540edf2f67a1, type: 3}
+  m_Script: {fileID: 11500000, guid: 28b4b373a13c0c94699a31cf4b0a7bd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &156240760
@@ -1801,6 +1801,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isDead: 0
+  isFlipped: 0
   canFly: 0
   animator: {fileID: 0}
   rb2d: {fileID: 948660318}
